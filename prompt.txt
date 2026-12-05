@@ -1,0 +1,1 @@
+Bitcoin Closing Price on 7 December — one exact Bitcoin price in USD for the Binance BTC/USDT daily close on 7 December, plus one sentence of concrete reasoning naming the level, catalyst, flow or pattern behind that number. Program writes the text to /output/entry.txt; gate is 1–240 UTF-8 characters.
