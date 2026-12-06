@@ -14,13 +14,17 @@ const CALL =
   "Bitcoin's daily close lands at $45,239, tagging the 23.6% retracement of the 59,618-to-40,797 crash as shorts cover after 4.34 billion in liquidations and the denied quantum rumor removes the panic leg.";
 
 // Gate self-check (kit RULES.txt): UTF-8 text of 1 to 240 characters, not
-// only white space; exactly one dollar figure (the call price).
+// only white space; exactly one dollar figure (the call price); and the
+// text must be a single line — no line breaks anywhere in it.
 const chars = [...CALL].length;
 if (chars < 1 || chars > 240) {
   throw new Error(`gate: ${chars} characters, must be 1-240`);
 }
 if (CALL.trim().length === 0) {
   throw new Error("gate: text is only whitespace");
+}
+if (/[\r\n]/.test(CALL)) {
+  throw new Error("gate: text must be a single line");
 }
 if ((CALL.match(/\$/g) ?? []).length !== 1) {
   throw new Error("gate: expected exactly one dollar figure");
